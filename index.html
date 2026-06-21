@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcards Mobile Lei 4.320 - Professor Moreira</title>
+<style>
+*{box-sizing:border-box}
+html,body{
+    margin:0;
+    min-height:100%;
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:linear-gradient(180deg,#eef7f0,#f5efff);
+    color:#111827;
+}
+.topo{
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:linear-gradient(90deg,#082f66,#14532d);
+    color:white;
+    padding:12px 14px;
+    text-align:center;
+    box-shadow:0 4px 18px rgba(0,0,0,.25);
+}
+.topo .curso{font-size:18px;font-weight:900;line-height:1.2}
+.topo .zap{font-size:15px;font-weight:800;margin-top:3px}
+.app{width:100%;max-width:720px;margin:0 auto;padding:12px 10px 18px}
+.status{
+    display:flex;justify-content:space-between;gap:8px;align-items:center;
+    font-weight:900;color:#0f172a;padding:8px 3px 10px;font-size:14px;
+}
+.flashcard{
+    width:100%;height:62vh;min-height:430px;max-height:620px;
+    perspective:1400px;cursor:pointer;
+}
+.inner{
+    width:100%;height:100%;position:relative;
+    transition:transform .65s ease;transform-style:preserve-3d;
+}
+.flashcard.virado .inner{transform:rotateY(180deg)}
+.face{
+    position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;
+    box-shadow:0 14px 30px rgba(15,23,42,.25);
+    padding:20px 18px;display:flex;flex-direction:column;overflow:hidden;
+    border:3px solid rgba(255,255,255,.75);
+}
+.frente{background:linear-gradient(145deg,#c7f0d4,#a7e6bd)}
+.verso{background:linear-gradient(145deg,#dcc0f4,#c9a4ea);transform:rotateY(180deg)}
+.face h1{margin:0 0 6px;color:#082f66;font-size:25px;line-height:1.1}
+.meta{color:#334155;font-weight:900;font-size:13px;margin-bottom:10px}
+.conteudo{
+    flex:1;overflow-y:auto;padding-right:5px;
+    font-size:19px;line-height:1.35;font-weight:650;
+}
+.verso .conteudo{font-size:16.5px;line-height:1.36;font-weight:600}
+.bloco{
+    background:rgba(255,255,255,.50);border-radius:15px;
+    padding:10px 12px;margin:8px 0;border-left:6px solid #082f66;
+}
+.bloco strong{
+    display:block;color:#082f66;margin-bottom:5px;
+    text-transform:uppercase;font-size:.85em;
+}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.nav button:nth-child(3){grid-column:1/3}
+button{
+    border:none;background:#082f66;color:white;font-size:16px;font-weight:900;
+    padding:13px 10px;border-radius:15px;cursor:pointer;
+    box-shadow:0 6px 14px rgba(15,23,42,.20);
+}
+button:active{transform:scale(.98)}
+.dica{text-align:center;font-size:13px;color:#475569;margin-top:10px;font-weight:700}
+@media (orientation:landscape) and (max-height:520px){
+    .topo{padding:7px 12px}
+    .topo .curso{font-size:15px}
+    .topo .zap{font-size:13px}
+    .app{max-width:100%;padding:6px 10px}
+    .flashcard{height:68vh;min-height:250px}
+    .face{padding:13px 16px}
+    .conteudo{font-size:16px}
+    .verso .conteudo{font-size:14px}
+    .nav{display:flex;justify-content:center}
+    button{padding:9px 13px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<header class="topo">
+    <div class="curso">Curso de Contabilidade Professor Moreira</div>
+    <div class="zap">WhatsApp: 61- 985323574</div>
+</header>
+<div class="app">
+    <div class="status">
+        <div id="contador">Questão 1 de 41</div>
+        <div>Toque para virar</div>
+    </div>
+    <div class="flashcard" id="flashcard" onclick="virarCartao()">
+        <div class="inner">
+            <div class="face frente">
+                <h1 id="tituloFrente">QUESTÃO 1</h1>
+                <div class="meta" id="metaFrente"></div>
+                <div class="conteudo" id="questaoFrente"></div>
+            </div>
+            <div class="face verso">
+                <h1 id="tituloVerso">RESPOSTA</h1>
+                <div class="conteudo" id="respostaVerso"></div>
+            </div>
+        </div>
+    </div>
+    <div class="nav">
+        <button onclick="event.stopPropagation(); voltar()">⬅️ Voltar</button>
+        <button onclick="event.stopPropagation(); avancar()">➡️ Avançar</button>
+        <button onclick="event.stopPropagation(); reiniciar()">🔄 Reiniciar</button>
+    </div>
+    <div class="dica">Cartão horizontal mobile • Frente: questão • Verso: gabarito, artigo, trecho e comentário</div>
+</div>
+<script>
+const cards = [{"num": 1, "meta": "2022 – CESPE/CEBRASPE – TCE-RJ", "questao": "Considerando as disposições da Lei nº 4.320/1964, julgue o item subsequente.\n\nMelhorar a gestão das finanças públicas, ao estabelecer competências e responsabilidades para os gestores, é o principal objetivo da Lei nº 4.320/1964.", "gabarito": "Errado", "artigo": "Art. 1º da Lei 4.320/1964", "trecho": "Esta lei estatui normas gerais de direito financeiro para elaboração e controle dos orçamentos e balanços da União, dos Estados, dos Municípios e do Distrito Federal.", "comentario": "A banca tentou confundir a Lei 4.320/1964 com a Lei de Responsabilidade Fiscal. A Lei 4.320 trata das normas gerais de direito financeiro para elaboração e controle dos orçamentos e balanços públicos."}, {"num": 2, "meta": "2022 – CESPE/CEBRASPE – TCE-RJ", "questao": "Considerando as disposições da Lei nº 4.320/1964, julgue o item subsequente.\n\nAlém de normas de direito financeiro, a Lei nº 4.320/1964 contempla também norma de direito tributário.", "gabarito": "Certo", "artigo": "Art. 9º", "trecho": "Tributo é a receita derivada instituída pelas entidades de direito público, compreendendo os impostos, as taxas e contribuições.", "comentario": "Embora seja lei de direito financeiro, a Lei 4.320 também traz conceito de tributo. Por isso a assertiva está correta."}, {"num": 3, "meta": "2022 – CESPE/CEBRASPE – TCE-SC", "questao": "Os créditos adicionais classificados como suplementares terão vigência adstrita ao exercício financeiro em que forem abertos.", "gabarito": "Certo", "artigo": "Art. 45", "trecho": "Os créditos adicionais terão vigência adstrita ao exercício financeiro em que forem abertos, salvo disposição legal em contrário quanto aos especiais e extraordinários.", "comentario": "Crédito suplementar fica restrito ao exercício. Especiais e extraordinários podem ter exceção quando houver disposição legal."}, {"num": 4, "meta": "2022 – CESPE/CEBRASPE – TCE-SC", "questao": "É vedada a anulação parcial ou total de dotações orçamentárias ou de créditos adicionais autorizados em lei.", "gabarito": "Errado", "artigo": "Art. 43, §1º, inciso III", "trecho": "Consideram-se recursos disponíveis os resultantes de anulação parcial ou total de dotações orçamentárias ou de créditos adicionais, autorizados em lei.", "comentario": "A anulação de dotação pode ser fonte de recursos para créditos adicionais. A palavra &#x27;vedada&#x27; tornou a questão errada."}, {"num": 5, "meta": "2022 – CESPE/CEBRASPE – Telebras", "questao": "Quaisquer rendas com vencimento determinado em lei, regulamento ou contrato devem ser objeto de lançamento da receita orçamentária.", "gabarito": "Certo", "artigo": "Art. 52", "trecho": "São objeto de lançamento os impostos diretos e quaisquer outras rendas com vencimento determinado em lei, regulamento ou contrato.", "comentario": "Questão literal. São objeto de lançamento os impostos diretos e outras rendas com vencimento determinado."}, {"num": 6, "meta": "2022 – CESPE/CEBRASPE – Telebras", "questao": "A nota de empenho poderá ser dispensada em casos especiais.", "gabarito": "Certo", "artigo": "Art. 60, §1º", "trecho": "Em casos especiais previstos na legislação específica será dispensada a emissão da nota de empenho.", "comentario": "A regra é emitir nota de empenho, mas a lei admite dispensa em casos especiais previstos em legislação específica."}, {"num": 7, "meta": "2022 – CESPE/CEBRASPE – IBAMA", "questao": "De acordo com a Lei nº 4.320/1964, as receitas públicas classificam-se nas categorias econômicas de receitas dinâmicas e receitas estáticas.", "gabarito": "Errado", "artigo": "Art. 11", "trecho": "A receita classificar-se-á nas seguintes categorias econômicas: Receitas Correntes e Receitas de Capital.", "comentario": "A classificação correta é receitas correntes e receitas de capital. Dinâmicas e estáticas não são categorias da Lei 4.320."}, {"num": 8, "meta": "2021 – CESPE/CEBRASPE – TJ-RJ", "questao": "O balanço orçamentário demonstrará receitas e despesas orçamentárias, bem como recebimentos e pagamentos extraorçamentários.", "gabarito": "Errado", "artigo": "Arts. 102 e 103", "trecho": "O Balanço Orçamentário demonstrará as receitas e despesas previstas em confronto com as realizadas. O Balanço Financeiro demonstrará a receita e a despesa orçamentárias, bem como recebimentos e pagamentos extraorçamentários.", "comentario": "A banca trocou balanço orçamentário por balanço financeiro. Extraorçamentários aparecem no Balanço Financeiro."}, {"num": 9, "meta": "2021 – CESPE/CEBRASPE – TC-DF", "questao": "Auxílio-funeral concedido após o encerramento do exercício deve ser contabilizado como despesa de exercícios anteriores.", "gabarito": "Errado", "artigo": "Art. 37", "trecho": "As despesas de exercícios encerrados, para as quais o orçamento respectivo consignava crédito próprio, poderão ser pagas à conta de dotação específica.", "comentario": "Nem todo pagamento feito no exercício seguinte é DEA. É preciso verificar se a obrigação já existia e não se processou na época própria."}, {"num": 10, "meta": "2021 – CESPE/CEBRASPE – TC-DF", "questao": "Os recursos financeiros de caráter temporário, como antecipações de receitas, fianças e cauções em dinheiro, integram as receitas orçamentárias na LOA.", "gabarito": "Errado", "artigo": "Art. 3º, parágrafo único", "trecho": "Não se consideram para os fins deste artigo as operações de crédito por antecipação da receita, as emissões de papel-moeda e outras entradas compensatórias.", "comentario": "ARO, cauções e fianças são ingressos temporários. Entram e depois devem sair; não pertencem definitivamente ao Estado."}, {"num": 11, "meta": "2023 – CESPE/CEBRASPE – SEFIN Fortaleza", "questao": "Certa escola municipal funciona há anos em imóvel particular. O município decide desapropriar o imóvel. A despesa realizada pode ser considerada despesa de capital classificada como investimento.", "gabarito": "Errado", "artigo": "Art. 12, §5º, inciso I", "trecho": "Classificam-se como Inversões Financeiras as dotações destinadas à aquisição de imóveis, ou de bens de capital já em utilização.", "comentario": "Imóvel já existente é inversão financeira. Investimento é aquisição de imóvel necessário à realização de obra."}, {"num": 12, "meta": "2023 – CESPE/CEBRASPE – CNMP", "questao": "Na apuração dos recursos provenientes de excesso de arrecadação, a importância correspondente aos créditos especiais abertos no exercício deve ser deduzida.", "gabarito": "Errado", "artigo": "Art. 43, §4º", "trecho": "Para o fim de apurar os recursos utilizáveis, provenientes de excesso de arrecadação, deduzir-se-á a importância dos créditos extraordinários abertos no exercício.", "comentario": "A lei manda deduzir créditos extraordinários, não créditos especiais. Pegadinha literal."}, {"num": 13, "meta": "2023 – CESPE/CEBRASPE – CNMP", "questao": "No projeto de lei do orçamento será admitida emenda para dotação de serviço que ainda não tenha sido criado.", "gabarito": "Errado", "artigo": "Art. 33, alínea c", "trecho": "Não se admitirão emendas que visem conceder dotação para instalação ou funcionamento de serviço que não esteja anteriormente criado.", "comentario": "Serviço ainda não criado não recebe dotação por emenda ao projeto de lei orçamentária."}, {"num": 14, "meta": "2022 – CESPE/CEBRASPE – TCE-PB", "questao": "Quando um órgão arrecada receita patrimonial, tal recurso deve ser classificado como receita corrente.", "gabarito": "Certo", "artigo": "Art. 11, §1º", "trecho": "São Receitas Correntes as receitas tributária, de contribuições, patrimonial, agropecuária, industrial, de serviços e outras.", "comentario": "Receita patrimonial é receita corrente. Exemplos: aluguéis, dividendos e rendimentos."}, {"num": 15, "meta": "2022 – CESPE/CEBRASPE – TCE-PB", "questao": "Por regra, todo tributo é considerado receita derivada.", "gabarito": "Certo", "artigo": "Art. 9º", "trecho": "Tributo é a receita derivada instituída pelas entidades de direito público.", "comentario": "Tributos são receitas derivadas porque decorrem do poder de império do Estado."}, {"num": 16, "meta": "2022 – CESPE/CEBRASPE – Prefeitura de Maringá", "questao": "No código 2.4.5.8.55.0.1, o número 2 indica receita de capital.", "gabarito": "Receita de Capital", "artigo": "Art. 11", "trecho": "A receita classificar-se-á nas seguintes categorias econômicas: Receitas Correntes e Receitas de Capital.", "comentario": "Na codificação da receita, o primeiro dígito indica a categoria econômica: 1 para corrente e 2 para capital."}, {"num": 17, "meta": "2022 – CESPE/CEBRASPE – Prefeitura de Maringá", "questao": "Receita arrecadada em 2022 e despesa empenhada em 2021 pertencem, respectivamente, aos exercícios financeiros de 2022 e 2021.", "gabarito": "2022 e 2021", "artigo": "Art. 35", "trecho": "Pertencem ao exercício financeiro as receitas nele arrecadadas e as despesas nele legalmente empenhadas.", "comentario": "Receita segue arrecadação; despesa segue empenho. Não importa liquidação ou pagamento para a regra orçamentária do art. 35."}, {"num": 18, "meta": "2022 – CESPE/CEBRASPE – Prefeitura de Maringá", "questao": "Os créditos adicionais extraordinários serão abertos por decreto do Poder Executivo.", "gabarito": "Certo", "artigo": "Art. 44", "trecho": "Os créditos extraordinários serão abertos por decreto do Poder Executivo, que deles dará imediato conhecimento ao Poder Legislativo.", "comentario": "Crédito extraordinário: urgência e imprevisibilidade; abertura por decreto do Executivo."}, {"num": 19, "meta": "2022 – CESPE/CEBRASPE – Prefeitura de Maringá", "questao": "Os créditos adicionais extraordinários destinam-se a despesas urgentes e imprevistas.", "gabarito": "Certo", "artigo": "Art. 41, inciso III", "trecho": "Extraordinários, os destinados a despesas urgentes e imprevistas, em caso de guerra, comoção intestina ou calamidade pública.", "comentario": "Extraordinário = guerra, comoção interna ou calamidade pública."}, {"num": 20, "meta": "2022 – CESPE/CEBRASPE – MPC-SC", "questao": "Uma vez empenhado, o crédito não poderá ser anulado se exceder o limite dos créditos concedidos.", "gabarito": "Errado", "artigo": "Art. 59", "trecho": "O empenho da despesa não poderá exceder o limite dos créditos concedidos.", "comentario": "Empenho acima do crédito é ilegal. A questão distorce a regra."}, {"num": 21, "meta": "2022 – CESPE/CEBRASPE – MPC-SC", "questao": "Não será possível fazer pagamento antes da liquidação.", "gabarito": "Certo", "artigo": "Arts. 62 e 63", "trecho": "O pagamento da despesa só será efetuado quando ordenado após sua regular liquidação.", "comentario": "Ordem da despesa: empenho, liquidação e pagamento. Não se paga antes de liquidar."}, {"num": 22, "meta": "2023 – CESPE/CEBRASPE – SEFIN Fortaleza", "questao": "Inversões financeiras são despesas de capital destinadas à aquisição de imóveis ou bens de capital já em utilização.", "gabarito": "Certo", "artigo": "Art. 12, §5º, inciso I", "trecho": "Classificam-se como Inversões Financeiras as dotações destinadas à aquisição de imóveis, ou de bens de capital já em utilização.", "comentario": "Definição literal de inversões financeiras."}, {"num": 23, "meta": "2024 – CESPE/CEBRASPE – Prefeitura de Cuiabá", "questao": "O superávit financeiro apurado em balanço patrimonial do exercício anterior pode ser utilizado como fonte de recursos para abertura de crédito adicional.", "gabarito": "Certo", "artigo": "Art. 43, §1º, inciso I", "trecho": "Consideram-se recursos disponíveis o superávit financeiro apurado em balanço patrimonial do exercício anterior.", "comentario": "Superávit financeiro é fonte clássica para créditos suplementares e especiais."}, {"num": 24, "meta": "2024 – CESPE/CEBRASPE – Prefeitura de Cuiabá", "questao": "A abertura de créditos extraordinários depende da indicação da fonte de recursos.", "gabarito": "Errado", "artigo": "Art. 44", "trecho": "Os créditos extraordinários serão abertos por decreto do Poder Executivo.", "comentario": "A exigência de existência de recursos disponíveis é para suplementares e especiais; extraordinários têm tratamento próprio."}, {"num": 25, "meta": "2024 – CESPE/CEBRASPE – Prefeitura de Cuiabá", "questao": "São classificados como investimentos os imóveis necessários à realização de obra pública.", "gabarito": "Certo", "artigo": "Art. 12, §4º", "trecho": "Classificam-se como investimentos as dotações para o planejamento e a execução de obras, inclusive as destinadas à aquisição de imóveis considerados necessários à realização destas últimas.", "comentario": "Imóvel necessário à obra é investimento; imóvel já existente para uso é inversão financeira."}, {"num": 26, "meta": "2024 – CESPE/CEBRASPE – Prefeitura de Cuiabá", "questao": "O superávit do orçamento corrente não constitui receita orçamentária.", "gabarito": "Certo", "artigo": "Art. 11, §3º", "trecho": "O superávit do Orçamento Corrente não constituirá item de receita orçamentária.", "comentario": "Questão literal do art. 11, §3º."}, {"num": 27, "meta": "2024 – CESPE/CEBRASPE – Prefeitura de Mossoró", "questao": "O valor líquido da arrecadação deve ser computado como receita do Estado.", "gabarito": "Errado", "artigo": "Art. 6º", "trecho": "Todas as receitas e despesas constarão da Lei de Orçamento pelos seus totais, vedadas quaisquer deduções.", "comentario": "A LOA trabalha com valores brutos, sem deduções."}, {"num": 28, "meta": "2024 – CESPE/CEBRASPE – Prefeitura de Mossoró", "questao": "A LOA deve conter todas as receitas, inclusive operações de crédito de longo prazo.", "gabarito": "Certo", "artigo": "Art. 3º", "trecho": "A Lei de Orçamentos compreenderá todas as receitas, inclusive as de operações de crédito autorizadas em lei.", "comentario": "Operação de crédito autorizada entra no orçamento; ARO é exceção."}, {"num": 29, "meta": "2024 – CESPE/CEBRASPE – MPE-TO", "questao": "As normas da Lei 4.320 regulam também os orçamentos e balanços das autarquias e fundações públicas.", "gabarito": "Certo", "artigo": "Art. 1º", "trecho": "Esta lei estatui normas gerais de direito financeiro para elaboração e controle dos orçamentos e balanços da União, dos Estados, dos Municípios e do Distrito Federal.", "comentario": "Administração indireta submetida ao regime orçamentário público deve observar as normas gerais de direito financeiro."}, {"num": 30, "meta": "2024 – CESPE/CEBRASPE – CNPQ", "questao": "Pertencem ao exercício financeiro as despesas nele legalmente liquidadas.", "gabarito": "Errado", "artigo": "Art. 35, inciso II", "trecho": "Pertencem ao exercício financeiro as despesas nele legalmente empenhadas.", "comentario": "A banca trocou empenhadas por liquidadas. É uma das pegadinhas mais repetidas."}, {"num": 31, "meta": "2025 – CESPE/CEBRASPE – SUSEP", "questao": "No regime orçamentário pertence ao exercício a despesa nele liquidada.", "gabarito": "Errado", "artigo": "Art. 35, inciso II", "trecho": "Pertencem ao exercício financeiro as despesas nele legalmente empenhadas.", "comentario": "Não é liquidação nem pagamento: é empenho."}, {"num": 32, "meta": "2025 – CESPE/CEBRASPE – FUB", "questao": "Despesa fixada em janeiro, empenhada em fevereiro, liquidada em março e paga em abril pertence ao exercício financeiro pelo empenho realizado em fevereiro.", "gabarito": "Certo", "artigo": "Art. 35, inciso II", "trecho": "Pertencem ao exercício financeiro as despesas nele legalmente empenhadas.", "comentario": "Exemplo perfeito do regime orçamentário da despesa: o marco é o empenho."}, {"num": 33, "meta": "2025 – CESPE/CEBRASPE – ANM", "questao": "O quadro principal do balanço patrimonial contém ativos e passivos segregados em financeiros e permanentes.", "gabarito": "Certo", "artigo": "Arts. 105 e 106", "trecho": "O Balanço Patrimonial demonstrará o Ativo Financeiro, o Ativo Permanente, o Passivo Financeiro e o Passivo Permanente.", "comentario": "Estrutura clássica do Balanço Patrimonial na Lei 4.320."}, {"num": 34, "meta": "2025 – CESPE/CEBRASPE – Prefeitura de Aracaju", "questao": "Receitas de capital decorrentes da venda de créditos tributários e não tributários devem ser destinadas a despesas associadas ao regime de previdência social e investimentos.", "gabarito": "Certo", "artigo": "Fundamento correlato de legislação financeira atual", "trecho": "Receitas de capital oriundas da alienação de ativos possuem regras específicas de destinação.", "comentario": "Questão moderna, ligada à destinação legal de receitas de capital. Em prova, cuidado com receitas de alienação de ativos."}, {"num": 35, "meta": "2023 – CESPE/CEBRASPE – TC-DF", "questao": "As despesas correntes com juros e encargos da dívida devem ser computadas no cálculo do resultado primário.", "gabarito": "Errado", "artigo": "Resultado primário", "trecho": "O resultado primário exclui juros e encargos da dívida.", "comentario": "Resultado primário mede o esforço fiscal antes do custo da dívida. Juros e encargos não entram."}, {"num": 36, "meta": "2023 – CESPE/CEBRASPE – MPE-RO", "questao": "O superávit financeiro do exercício anterior constitui fonte de recursos para abertura de créditos suplementares e especiais.", "gabarito": "Certo", "artigo": "Art. 43, §1º, inciso I", "trecho": "Consideram-se recursos disponíveis o superávit financeiro apurado em balanço patrimonial do exercício anterior.", "comentario": "Fonte clássica para créditos adicionais: superávit financeiro, excesso de arrecadação, anulação e operações de crédito."}, {"num": 37, "meta": "2025 – CESPE/CEBRASPE – Prefeitura de Andradina", "questao": "As taxas são receitas originárias porque decorrem da exploração do patrimônio do Estado.", "gabarito": "Errado", "artigo": "Art. 9º", "trecho": "Tributo é a receita derivada instituída pelas entidades de direito público.", "comentario": "Taxa é tributo. Tributo é receita derivada, não originária."}, {"num": 38, "meta": "2025 – CESPE/CEBRASPE – Prefeitura de Andradina", "questao": "As dotações destinadas a cobrir a diferença entre preços de mercado e preços de revenda de gêneros alimentícios são consideradas subvenções econômicas.", "gabarito": "Certo", "artigo": "Art. 18, parágrafo único, alínea a", "trecho": "Consideram-se subvenções econômicas as dotações destinadas a cobrir a diferença entre os preços de mercado e os preços de revenda.", "comentario": "Questão literal. Cobrir diferença entre preço de mercado e preço de revenda é subvenção econômica."}, {"num": 39, "meta": "2025 – CESPE/CEBRASPE – CAU-MG", "questao": "A obrigatoriedade de estruturação das ações por categorias programáticas possui respaldo em norma nacional.", "gabarito": "Certo", "artigo": "Orçamento-programa e normas nacionais de classificação", "trecho": "A estruturação programática decorre da evolução do orçamento público e das normas nacionais de classificação.", "comentario": "A Lei 4.320 não criou formalmente o orçamento-programa, mas a estrutura programática é cobrada em normas posteriores."}, {"num": 40, "meta": "2025 – CESPE/CEBRASPE – CAU-MG", "questao": "O passivo financeiro compreende pagamentos que independem de autorização orçamentária.", "gabarito": "Certo", "artigo": "Balanço Patrimonial da Lei 4.320", "trecho": "O Passivo Financeiro compreenderá as dívidas fundadas e outros pagamentos que independam de autorização orçamentária.", "comentario": "Passivo financeiro está relacionado a obrigações exigíveis independentemente de nova autorização orçamentária."}, {"num": 41, "meta": "2026 – CESPE/CEBRASPE – IPAAM", "questao": "É vedado ao titular de Poder ou órgão contrair obrigação de despesa que não possa ser cumprida integralmente nos últimos dois meses do mandato.", "gabarito": "Letra A", "artigo": "Art. 42 da Lei de Responsabilidade Fiscal", "trecho": "É vedado contrair obrigação de despesa nos dois últimos quadrimestres/meses finais sem disponibilidade financeira suficiente, conforme regra da LRF.", "comentario": "Atenção: esta questão não é da Lei 4.320, mas da LRF. Mnemônico: Art. 42 da LRF = cuidado nos dois últimos meses do mandato."}];
+let atual = 0;
+const flashcard = document.getElementById("flashcard");
+const contador = document.getElementById("contador");
+const tituloFrente = document.getElementById("tituloFrente");
+const metaFrente = document.getElementById("metaFrente");
+const questaoFrente = document.getElementById("questaoFrente");
+const tituloVerso = document.getElementById("tituloVerso");
+const respostaVerso = document.getElementById("respostaVerso");
+
+function textoParaHtml(txt) {
+    return (txt || "").replace(/\n/g, "<br>");
+}
+function mostrar() {
+    const c = cards[atual];
+    flashcard.classList.remove("virado");
+    contador.innerText = `Questão ${atual + 1} de ${cards.length}`;
+    tituloFrente.innerText = `QUESTÃO ${atual + 1}`;
+    metaFrente.innerText = c.meta || "";
+    questaoFrente.innerHTML = textoParaHtml(c.questao);
+    tituloVerso.innerText = `RESPOSTA — QUESTÃO ${atual + 1}`;
+    respostaVerso.innerHTML = `
+        <div class="bloco"><strong>Gabarito</strong>${textoParaHtml(c.gabarito)}</div>
+        <div class="bloco"><strong>Artigo da Lei</strong>${textoParaHtml(c.artigo)}</div>
+        <div class="bloco"><strong>Trecho da Lei</strong>${textoParaHtml(c.trecho)}</div>
+        <div class="bloco"><strong>Comentário Professor Moreira</strong>${textoParaHtml(c.comentario)}</div>
+    `;
+}
+function virarCartao(){flashcard.classList.toggle("virado")}
+function avancar(){atual=(atual+1)%cards.length;mostrar()}
+function voltar(){atual=(atual-1+cards.length)%cards.length;mostrar()}
+function reiniciar(){atual=0;mostrar()}
+document.addEventListener("keydown", e => {
+    if(e.key==="ArrowRight") avancar();
+    if(e.key==="ArrowLeft") voltar();
+    if(e.key===" ") virarCartao();
+});
+mostrar();
+</script>
+</body>
+</html>
